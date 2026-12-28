@@ -1,11 +1,11 @@
-"""The simulation experiments end to end on reduced configurations."""
+"""The simulation experiments end to end on reduced configurations, and result aggregation."""
 
 import json
 
 import pandas as pd
 import pytest
 
-from exp import exp1, exp2, exp3, exp4
+from exp import exp1, exp2, exp3, exp4, exp5
 from src import config
 
 
@@ -21,7 +21,7 @@ def reduce(monkeypatch: pytest.MonkeyPatch, **values: object) -> None:
 
 
 def test_experiment_1_confirms_theorem_1_and_proposition_2(results_dir, monkeypatch):
-    reduce(monkeypatch, EXP1_MC_REPLICATIONS=4000, EXP1_EXHAUSTIVE_LENGTH=8, EXP1_RANDOM_PATHS=200,
+    reduce(monkeypatch, EXP1_MC_REPLICATIONS=4000, EXP1_EXHAUSTIVE_PAIRS=8, EXP1_RANDOM_PATHS=200,
            EXP1_N_VALUES=(50, 200, 1000), EXP1_EXTRA_N_VALUES=(200,))
     exp1.main()
     metrics = json.loads((results_dir / "exp1_metrics.json").read_text())
@@ -59,3 +59,13 @@ def test_experiment_4_has_nominal_size_and_increasing_power(results_dir, monkeyp
     assert size.rejection_rate[0.05] == pytest.approx(0.05, abs=0.015)
     assert json.loads((results_dir / "exp4_metrics.json").read_text())["power_increases_with_dependence"]
     assert (results_dir / "exp4_figure5_thresholds.png").stat().st_size > 0
+
+
+def test_figure_6_statistics_compare_mean_and_maximum_per_asset():
+    summary = pd.DataFrame([
+        {"asset": label, "mean_information": mean, "max_information": 2 * maximum}
+        for label, mean, maximum in config.EXP5_PAPER_FIGURE6
+    ])
+    table = exp5.figure_statistics(summary).set_index("statistic")
+    assert (table.loc["mean", "verdict"] == "reproduced").all()
+    assert (table.loc["maximum", "verdict"] == "not reproduced").all()

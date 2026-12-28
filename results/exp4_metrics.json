@@ -4,7 +4,6 @@
   "power_replications": 20000,
   "power_increases_with_dependence": true,
   "verdict_counts": {
-    "reproduced": 13,
-    "partially reproduced": 2
+    "reproduced": 15
   }
 }

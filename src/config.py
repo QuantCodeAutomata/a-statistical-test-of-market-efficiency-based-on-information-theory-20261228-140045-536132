@@ -14,7 +14,7 @@ EXP1_EXTRA_L: tuple[int, ...] = (2, 3)  # further prefix lengths for Proposition
 EXP1_EXTRA_N_VALUES: tuple[int, ...] = (200, 1000)  # pairs for EXP1_EXTRA_L; not specified in the paper
 EXP1_NONUNIFORM_COUNTS: tuple[int, ...] = (10, 20, 30, 40)  # n_i for an L=2 case with unequal p_i; not specified in the paper
 EXP1_MC_REPLICATIONS: int = 100_000  # Monte Carlo draws under event E; not specified in the paper
-EXP1_EXHAUSTIVE_LENGTH: int = 16  # returns; every binary series of this length checks Theorem 1; not specified in the paper
+EXP1_EXHAUSTIVE_PAIRS: int = 16  # prefix-suffix pairs; all series of L + this many returns check Theorem 1; not specified in the paper
 EXP1_RANDOM_PATHS: int = 10_000  # random dependent series checking Theorem 1; not specified in the paper
 EXP1_RANDOM_LENGTH: int = 100  # returns per random series; not specified in the paper
 
@@ -26,14 +26,15 @@ EXP2_T: float = 1.0  # characteristic-function argument t; Figure 1
 EXP2_EPSILON: float = 1.0  # asymptotic value of epsilon; Section 3.2.1
 EXP2_CURVE_N_MIN: int = 50  # smallest n_j of the plotted curves; not specified in the paper
 EXP2_CURVE_N_MAX: int = 1000  # largest n_j of the plotted curves; Figure 1
-# Figure 1 values at EXP2_N_VALUES, read from the plot, one tuple per q in EXP2_Q_VALUES
+# Figure 1 curves digitised at EXP2_N_VALUES, one tuple per q in EXP2_Q_VALUES;
+# 0.0 where a curve cannot be told apart from the axis
 EXP2_PAPER_BOUNDS: tuple[tuple[float, ...], ...] = (
-    (0.02, 0.01, 0.00, 0.00, 0.00),
-    (0.07, 0.02, 0.01, 0.00, 0.00),
-    (0.26, 0.07, 0.03, 0.01, 0.01),
-    (0.72, 0.19, 0.09, 0.05, 0.03),
+    (0.012, 0.0035, 0.0, 0.0, 0.0),
+    (0.075, 0.020, 0.010, 0.006, 0.005),
+    (0.269, 0.072, 0.034, 0.020, 0.013),
+    (0.726, 0.195, 0.089, 0.052, 0.034),
 )
-EXP2_PAPER_PRECISION: float = 0.01  # one unit of the last digit of a plot reading
+EXP2_PAPER_PRECISION: float = 0.0025  # one pixel of the Figure 1 ordinate
 
 # Experiment 3: asymptotic gamma distribution (Figures 2-4)
 EXP3_TRAJECTORIES: int = 1000  # simulated series per setting; Figures 2-4
@@ -47,10 +48,15 @@ EXP3_CDF_POINTS_B: tuple[float, ...] = (0.0005, 0.001, 0.0015, 0.002)  # bits; F
 EXP3_PAPER_CDF_B: tuple[float, ...] = (0.40, 0.78, 0.92, 0.98)  # read from Figure 3
 EXP3_KS_L: int = 1  # Figure 4
 EXP3_KS_N_VALUES: tuple[int, ...] = (10, 20, 40, 50, 60, 80, 100, 150, 200, 300, 400, 600, 800, 1000)  # returns; Figure 4 (grid not specified in the text)
-EXP3_PAPER_KS_SMALL_N: tuple[tuple[int, float], ...] = ((10, 0.099), (20, 0.085))  # read from Figure 4
-EXP3_PAPER_KS_LARGE_N: int = 150  # from this n on, Figure 4 shows a flat statistic
-EXP3_PAPER_KS_LARGE_RANGE: tuple[float, float] = (0.025, 0.036)  # read from Figure 4
+# (n, KS statistic) of every point plotted in Figure 4
+EXP3_PAPER_KS: tuple[tuple[int, float], ...] = (
+    (20, 0.099), (40, 0.085), (60, 0.070), (80, 0.054), (100, 0.042), (150, 0.035),
+    (200, 0.030), (300, 0.026), (400, 0.025), (600, 0.027), (800, 0.027), (1000, 0.025),
+)
+EXP3_PAPER_KS_PRECISION: float = 0.0005  # half a unit of the last digit of a Figure 4 reading
+EXP3_PAPER_KS_LINES: tuple[float, ...] = (0.038, 0.043, 0.049)  # critical lines read from Figure 4, one per p-value in ALPHAS
 EXP3_PAPER_VALID_N: int = 100  # sample size from which the gamma law holds; Section 3.2.2
+EXP3_EXACT_N: tuple[int, ...] = (10, 20)  # returns; points of Figure 4 checked by enumerating all 2^n series
 EXP3_KS_REPLICATIONS: int = 200  # independent repetitions of the Figure 4 study; not specified in the paper
 
 # Experiment 4: statistical test (Section 3.3, Figure 5)
@@ -58,13 +64,13 @@ EXP4_L: int = 1  # Figure 5
 EXP4_N_VALUES: tuple[int, ...] = (200, 400, 600, 800, 1000)  # returns; Figure 5
 EXP4_CURVE_N_MIN: int = 100  # smallest n of the plotted curves; not specified in the paper
 EXP4_CURVE_N_MAX: int = 1000  # largest n of the plotted curves; Figure 5
-# Figure 5 thresholds at EXP4_N_VALUES, read from the plot, one tuple per p-value in ALPHAS
+# Figure 5 curves digitised at EXP4_N_VALUES, one tuple per p-value in ALPHAS
 EXP4_PAPER_THRESHOLDS: tuple[tuple[float, ...], ...] = (
-    (0.020, 0.010, 0.007, 0.005, 0.006),
-    (0.034, 0.016, 0.011, 0.009, 0.008),
-    (0.052, 0.025, 0.016, 0.012, 0.010),
+    (0.0217, 0.0106, 0.0070, 0.0052, 0.0043),
+    (0.0331, 0.0165, 0.0109, 0.0082, 0.0065),
+    (0.0495, 0.0248, 0.0165, 0.0122, 0.0098),
 )
-EXP4_PAPER_PRECISION: float = 0.001  # one unit of the last digit of a plot reading
+EXP4_PAPER_PRECISION: float = 0.0005  # about one pixel of the Figure 5 ordinate
 EXP4_SIZE_N_VALUES: tuple[int, ...] = (50, 100, 200, 500, 1000)  # returns; not specified in the paper
 EXP4_SIZE_REPLICATIONS: int = 100_000  # iid series per n; not specified in the paper
 EXP4_POWER_N: int = 100  # returns; window length of Section 4
@@ -101,15 +107,11 @@ EXP5_PAPER_BTC_FIRST_DATE: str = "2021-04-11"  # Section 4
 EXP5_PAPER_EQUITY_FIRST_MONTH: str = "2021-05"  # "end May 2021"; Section 4
 EXP5_JUNE: tuple[str, str] = ("2021-06-01", "2021-06-30")  # CAC 40 above Perficient; Section 4
 EXP5_LATE_OCTOBER: tuple[str, str] = ("2021-10-16", "2021-10-31")  # Perficient above CAC 40; Section 4
-# (date, I_hat^2) points of each panel, read from Figure 6
-EXP5_PAPER_FIGURE6: tuple[tuple[str, tuple[tuple[str, float], ...]], ...] = (
-    ("CAC 40", (("2021-05-26", 0.055), ("2021-06-26", 0.068), ("2021-07-26", 0.065),
-                ("2021-09-25", 0.039), ("2021-11-25", 0.018))),
-    ("Russell 2000", (("2021-05-27", 0.012), ("2021-06-27", 0.018), ("2021-07-27", 0.004),
-                      ("2021-09-26", 0.002), ("2021-11-26", 0.008))),
-    ("Perficient", (("2021-05-27", 0.074), ("2021-06-27", 0.040), ("2021-07-27", 0.054),
-                    ("2021-09-25", 0.052), ("2021-09-26", 0.058), ("2021-11-26", 0.022))),
-    ("BTC/USD", (("2021-04-11", 0.014), ("2021-05-11", 0.022), ("2021-06-11", 0.030), ("2021-07-11", 0.048),
-                 ("2021-08-11", 0.010), ("2021-10-11", 0.012), ("2021-11-11", 0.012), ("2021-12-11", 0.011))),
+# (asset, time mean, maximum) of I_hat^2 in bits, digitised from the panels of Figure 6
+EXP5_PAPER_FIGURE6: tuple[tuple[str, float, float], ...] = (
+    ("CAC 40", 0.0536, 0.109),
+    ("Russell 2000", 0.0082, 0.023),
+    ("Perficient", 0.0480, 0.084),
+    ("BTC/USD", 0.0177, 0.056),
 )
-EXP5_PAPER_FIGURE_PRECISION: float = 0.001  # one unit of the last digit of a plot reading (bits)
+EXP5_PAPER_FIGURE_PRECISION: float = 0.0005  # about two pixels of the Figure 6 ordinate

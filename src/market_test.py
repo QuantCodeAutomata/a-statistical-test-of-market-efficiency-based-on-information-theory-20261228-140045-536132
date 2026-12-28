@@ -7,6 +7,8 @@ Under H0, I_hat^{L+1} is asymptotically Gamma(2^(L-1), 1/(ln(2) n)).
 import numpy as np
 from scipy import stats
 
+from src.information import market_information
+
 
 def null_distribution(L: int, n: int) -> stats.rv_continuous:
     """Frozen asymptotic law of I_hat^{L+1} (shape-scale parametrisation)."""
@@ -39,6 +41,27 @@ def ks_test(information: np.ndarray, L: int, n: int) -> tuple[float, float]:
     """One-sample Kolmogorov-Smirnov statistic and p-value against the null law."""
     result = stats.kstest(information, null_distribution(L, n).cdf)
     return float(result.statistic), float(result.pvalue)
+
+
+def exact_ks_distance(L: int, n: int, chunk: int = 100_000) -> float:
+    """sup |F - G| between the exact law F of I_hat^{L+1} under H0 and the gamma law G.
+
+    F is obtained by enumerating all 2^n equally likely series of n returns,
+    so the distance carries no sampling error. Feasible for small n only.
+    """
+    if not 1 <= n <= 24:
+        raise ValueError("enumeration needs 1 <= n <= 24")
+    shifts = np.arange(n)
+    information = np.concatenate([
+        market_information(((np.arange(start, min(start + chunk, 2**n))[:, None] >> shifts) & 1)
+                           .astype(np.int8), L)
+        for start in range(0, 2**n, chunk)])
+    # Rounding merges values that differ only by floating-point error.
+    atoms, counts = np.unique(np.round(information, 12), return_counts=True)
+    upper = np.cumsum(counts) / information.size
+    gamma = null_distribution(L, n).cdf(atoms)
+    lower = np.concatenate([[0.0], upper[:-1]])
+    return float(max(np.abs(upper - gamma).max(), np.abs(lower - gamma).max()))
 
 
 def ks_critical_value(alpha: float, sample_size: int) -> float:

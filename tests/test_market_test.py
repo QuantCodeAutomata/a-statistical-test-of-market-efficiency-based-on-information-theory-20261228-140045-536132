@@ -1,8 +1,10 @@
 import numpy as np
 import pytest
 
-from src.market_test import (critical_information, first_valid_size, ks_critical_value, ks_test,
-                             null_distribution, p_value, rejection_rate)
+from data.generate_synthetic import bernoulli_sequences
+from src.information import market_information
+from src.market_test import (critical_information, exact_ks_distance, first_valid_size, ks_critical_value,
+                             ks_test, null_distribution, p_value, rejection_rate)
 
 
 def test_p_value_for_one_return_prefix_is_exponential():
@@ -46,3 +48,22 @@ def test_first_valid_size_requires_staying_below():
 def test_bad_arguments_raise(call):
     with pytest.raises(ValueError):
         call()
+
+
+def test_exact_distance_with_one_pair_comes_from_the_single_atom():
+    # Two returns give one prefix-suffix pair, so I_hat = 1 with certainty.
+    assert exact_ks_distance(1, 2) == pytest.approx(null_distribution(1, 2).cdf(1.0))
+
+
+def test_simulated_distance_converges_to_the_exact_one():
+    x = bernoulli_sequences(200_000, 10, np.random.default_rng(1))
+    assert ks_test(market_information(x, 1), 1, 10)[0] == pytest.approx(exact_ks_distance(1, 10), abs=0.01)
+
+
+def test_exact_distance_shrinks_with_n():
+    assert exact_ks_distance(1, 16) < exact_ks_distance(1, 10) < exact_ks_distance(1, 6)
+
+
+def test_exact_distance_rejects_unfeasible_sizes():
+    with pytest.raises(ValueError):
+        exact_ks_distance(1, 40)

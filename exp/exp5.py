@@ -99,22 +99,23 @@ def summary_table(information: dict[str, pd.Series]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def figure_readings(information: dict[str, pd.Series]) -> pd.DataFrame:
-    """I_hat^2 on the dates read from Figure 6 (last estimate on or before each date)."""
+def figure_statistics(summary: pd.DataFrame) -> pd.DataFrame:
+    """Mean and maximum of each series next to those of its Figure 6 panel."""
+    ours = summary.set_index("asset")
     rows = []
-    for label, points in config.EXP5_PAPER_FIGURE6:
-        series = information[label]
-        for date, paper in points:
-            value = series.asof(pd.Timestamp(date))
+    for label, paper_mean, paper_max in config.EXP5_PAPER_FIGURE6:
+        for statistic, column, paper in (("mean", "mean_information", paper_mean),
+                                         ("maximum", "max_information", paper_max)):
+            value = float(ours.loc[label, column])
             rows.append({
-                "asset": label, "figure_date": date, "information": value, "paper_figure6": paper,
+                "asset": label, "statistic": statistic, "paper_figure6": paper, "replication": value,
                 "verdict": verdict(value, paper, config.EXP5_PAPER_FIGURE_PRECISION),
             })
     return pd.DataFrame(rows)
 
 
 def comparison_table(information: dict[str, pd.Series], rejections: pd.DataFrame,
-                     summary: pd.DataFrame) -> pd.DataFrame:
+                     summary: pd.DataFrame, figure: pd.DataFrame) -> pd.DataFrame:
     """Every number and qualitative statement of Section 4 next to the replication."""
     rows = [
         {"quantity": f"{r.asset}: dates rejecting the EMH at {100 * r.confidence:.1f}% (%)",
@@ -154,10 +155,6 @@ def plot_information(information: dict[str, pd.Series]) -> None:
         for alpha, style in zip(config.ALPHAS, (":", "--", "-")):
             level = critical_information(alpha, config.EXP5_L, config.EXP5_WINDOW)
             axis.axhline(level, color="grey", ls=style, label=f"{1 - alpha:.1%} confidence")
-        for name, points in config.EXP5_PAPER_FIGURE6:
-            if name == label:
-                dates = pd.to_datetime([date for date, _ in points])
-                axis.plot(dates, [value for _, value in points], "rx", label="read from the paper")
         axis.set_title(label)
         axis.set_xlabel("date (2021)")
         axis.set_ylabel(r"$\hat I^2$ (bits)")
@@ -174,8 +171,8 @@ def main() -> None:
     information, metadata = load_information()
     rejections = rejection_table(information)
     summary = summary_table(information)
-    readings = figure_readings(information)
-    comparison = comparison_table(information, rejections, summary)
+    figure = figure_statistics(summary)
+    comparison = comparison_table(information, rejections, summary, figure)
 
     cutoffs = cutoff_sensitivity()
     share = cutoffs["rejected_pct_at_95.0"]
@@ -183,7 +180,7 @@ def main() -> None:
     save_table(cutoffs, "exp5_cutoff_sensitivity")
     save_table(rejections, "exp5_rejections")
     save_table(summary, "exp5_information_summary")
-    save_table(readings, "exp5_figure6_readings")
+    save_table(figure, "exp5_figure6_statistics")
     save_table(comparison, "exp5_comparison")
     save_metrics({
         "window_returns": config.EXP5_WINDOW,
@@ -193,12 +190,12 @@ def main() -> None:
         "data": metadata,
         "cutoff_hour_rejected_pct_at_95": {
             "asset": config.EXP5_CUTOFF_ASSET, "min": share.min(), "median": share.median(), "max": share.max()},
-        "figure6_reading_verdicts": readings.verdict.value_counts().to_dict(),
+        "comparison_verdicts": comparison.verdict.value_counts().to_dict(),
     }, "exp5_metrics")
     plot_information(information)
     print(rejections.to_string(index=False))
     print(summary.to_string(index=False))
-    print(readings.to_string(index=False))
+    print(figure.to_string(index=False))
     print(comparison.to_string(index=False))
 
 

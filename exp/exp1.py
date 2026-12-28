@@ -41,11 +41,12 @@ def check_theorem1(x: np.ndarray, L: int, sample: str) -> dict:
 
 def theorem1_study(rng: np.random.Generator) -> pd.DataFrame:
     """Theorem 1 on every short binary series and on random dependent series."""
-    exhaustive = all_binary_series(config.EXP1_EXHAUSTIVE_LENGTH)
     persistence = rng.random((config.EXP1_RANDOM_PATHS, 1))
     dependent = markov_sequences(config.EXP1_RANDOM_PATHS, config.EXP1_RANDOM_LENGTH, persistence, rng)
     rows = []
     for L in (config.EXP1_L, *config.EXP1_EXTRA_L):
+        # An even number of pairs lets every pi_hat_i equal 1/2, so I_hat = 0 occurs.
+        exhaustive = all_binary_series(config.EXP1_EXHAUSTIVE_PAIRS + L)
         rows.append(check_theorem1(exhaustive, L, "all series"))
         rows.append(check_theorem1(dependent, L, "random Markov chains"))
     return pd.DataFrame(rows)

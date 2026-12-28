@@ -1,7 +1,7 @@
 """Daily closing prices: QuantX Dataloader for stocks, ETFs and crypto, Yahoo Finance for indices.
 
 The CAC 40 and Russell 2000 index levels are taken from Yahoo Finance because
-neither the Dataloader nor the Massive API serves them under the available plan.
+neither the Dataloader nor the Massive API serves index bars for them.
 """
 
 import json

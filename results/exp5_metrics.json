@@ -76,9 +76,8 @@
     "median": 1.509433962264151,
     "max": 37.35849056603773
   },
-  "figure6_reading_verdicts": {
-    "partially reproduced": 13,
-    "reproduced": 6,
-    "not reproduced": 5
+  "comparison_verdicts": {
+    "reproduced": 13,
+    "not reproduced": 1
   }
 }

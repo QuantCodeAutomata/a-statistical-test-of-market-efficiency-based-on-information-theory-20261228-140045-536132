@@ -8,7 +8,6 @@
   "exact_remainder_loglog_slope": -2.003628674616767,
   "exact_remainder_below_q2_bound_on_grid": true,
   "verdict_counts": {
-    "reproduced": 19,
-    "not reproduced": 1
+    "reproduced": 20
   }
 }

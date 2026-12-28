@@ -10,8 +10,33 @@ Figure 3: CDF at 0.0015 bits,0.92,0.919,reproduced
 Figure 3: CDF at 0.002 bits,0.98,0.969,reproduced
 Figure 2: simulated law matches the gamma law (KS p-value),curves superposed,"KS 0.0347, p = 0.175",reproduced
 Figure 3: simulated law matches the gamma law (KS p-value),curves superposed,"KS 0.0262, p = 0.490",reproduced
-KS statistic at n = 10 (L = 1),0.099,0.2194,not reproduced
-KS statistic at n = 20 (L = 1),0.085,0.1190,partially reproduced
-"KS statistic for n >= 150, one study",0.025-0.036,0.0166-0.0510 (3 of 7 inside),partially reproduced
-"KS statistic for n >= 150, median of repeated studies",0.025-0.036,0.0263-0.0364 (7 of 7 inside),reproduced
-Smallest n from which the gamma law is accepted at 5% (L = 1),about 100,100,reproduced
+"KS statistic at n = 20, one study",0.099,0.1190,partially reproduced
+"KS statistic at n = 40, one study",0.085,0.0552,partially reproduced
+"KS statistic at n = 60, one study",0.070,0.0398,partially reproduced
+"KS statistic at n = 80, one study",0.054,0.0447,partially reproduced
+"KS statistic at n = 100, one study",0.042,0.0420,reproduced
+"KS statistic at n = 150, one study",0.035,0.0266,partially reproduced
+"KS statistic at n = 200, one study",0.030,0.0510,not reproduced
+"KS statistic at n = 300, one study",0.026,0.0284,reproduced
+"KS statistic at n = 400, one study",0.025,0.0179,partially reproduced
+"KS statistic at n = 600, one study",0.027,0.0261,reproduced
+"KS statistic at n = 800, one study",0.027,0.0176,partially reproduced
+"KS statistic at n = 1000, one study",0.025,0.0166,partially reproduced
+"KS statistic at n = 20, median of repeated studies",0.099,0.1150,partially reproduced
+"KS statistic at n = 40, median of repeated studies",0.085,0.0649,partially reproduced
+"KS statistic at n = 60, median of repeated studies",0.070,0.0522,partially reproduced
+"KS statistic at n = 80, median of repeated studies",0.054,0.0448,partially reproduced
+"KS statistic at n = 100, median of repeated studies",0.042,0.0412,reproduced
+"KS statistic at n = 150, median of repeated studies",0.035,0.0364,reproduced
+"KS statistic at n = 200, median of repeated studies",0.030,0.0331,partially reproduced
+"KS statistic at n = 300, median of repeated studies",0.026,0.0307,partially reproduced
+"KS statistic at n = 400, median of repeated studies",0.025,0.0288,partially reproduced
+"KS statistic at n = 600, median of repeated studies",0.027,0.0278,reproduced
+"KS statistic at n = 800, median of repeated studies",0.027,0.0278,reproduced
+"KS statistic at n = 1000, median of repeated studies",0.025,0.0263,reproduced
+Figure 4 points inside the 5%-95% range of repeated studies,12 points,12 of 12,reproduced
+"Smallest n from which the gamma law is accepted at 5%, one study",about 100,300,not reproduced
+"Smallest n from which the gamma law is accepted at 5%, median of repeated studies",about 100,100,reproduced
+Figure 4: critical KS statistic at p = 5.0%,0.038,0.0428,partially reproduced
+Figure 4: critical KS statistic at p = 1.0%,0.043,0.0513,partially reproduced
+Figure 4: critical KS statistic at p = 0.1%,0.049,0.0615,partially reproduced

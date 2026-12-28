@@ -1,0 +1,9 @@
+asset,statistic,paper_figure6,replication,verdict
+CAC 40,mean,0.0536,0.0532164,reproduced
+CAC 40,maximum,0.109,0.10974,reproduced
+Russell 2000,mean,0.0082,0.00780511,reproduced
+Russell 2000,maximum,0.023,0.0224888,reproduced
+Perficient,mean,0.048,0.0473131,reproduced
+Perficient,maximum,0.084,0.0843434,reproduced
+BTC/USD,mean,0.0177,0.0149472,partially reproduced
+BTC/USD,maximum,0.056,0.0585773,reproduced

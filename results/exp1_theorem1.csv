@@ -1,7 +1,7 @@
 sample,L,returns,series,min_information,series_with_zero_information,series_with_all_pi_half,equivalence_violations,max_abs_gap_to_entropy_difference
-all series,1,16,65536,0.00535436,0,0,0,4.44089e-16
+all series,1,17,131072,0,4900,4900,0,6.66134e-16
 random Markov chains,1,100,10000,0.000142879,0,0,0,6.80012e-16
-all series,2,16,65536,0,216,216,0,1.30451e-15
+all series,2,18,262144,0,1296,1296,0,1.13798e-15
 random Markov chains,2,100,10000,0.000614637,0,0,0,1.23252e-15
-all series,3,16,65536,0.0769231,0,0,0,1.27676e-15
+all series,3,19,524288,0,256,256,0,1.22125e-15
 random Markov chains,3,100,10000,0.0030718,0,0,0,1.81799e-15
