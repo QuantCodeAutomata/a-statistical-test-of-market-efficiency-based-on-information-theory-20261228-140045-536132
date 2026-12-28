@@ -28,7 +28,8 @@ def distribution_case(L: int, n: int, points: tuple[float, ...], paper_cdf: tupl
         rows.append({
             "L": L, "n": n, "information_bits": point,
             "simulated_cdf": simulated, "gamma_cdf": float(gamma.cdf(point)),
-            "paper_figure_cdf": paper, "verdict": verdict(simulated, paper),
+            "paper_figure_cdf": paper,
+            "verdict": verdict(simulated, paper, config.EXP3_PAPER_CDF_PRECISION),
         })
     statistic, p_value = ks_test(information, L, n)
     summary = {
@@ -157,7 +158,7 @@ def comparison_table(cdf: pd.DataFrame, summaries: pd.DataFrame, table: pd.DataF
     """Every number of Figures 2-4 and Section 3.2.2 next to the replication."""
     figures = {config.EXP3_CASE_A_L: "Figure 2", config.EXP3_CASE_B_L: "Figure 3"}
     rows = [
-        {"quantity": f"{figures[r.L]}: CDF at {r.information_bits:g} bits", "paper": f"{r.paper_figure_cdf:.2f}",
+        {"quantity": f"{figures[r.L]}: CDF at {r.information_bits:g} bits", "paper": f"{r.paper_figure_cdf:.3f}",
          "replication": f"{r.simulated_cdf:.3f}", "verdict": r.verdict}
         for r in cdf.itertuples()
     ]

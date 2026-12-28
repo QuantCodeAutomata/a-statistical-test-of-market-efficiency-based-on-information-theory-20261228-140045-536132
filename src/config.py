@@ -43,9 +43,10 @@ EXP3_CASE_A_N: int = 100  # returns; Figure 2
 EXP3_CASE_B_L: int = 2  # Figure 3
 EXP3_CASE_B_N: int = 4000  # returns; Figure 3
 EXP3_CDF_POINTS_A: tuple[float, ...] = (0.01, 0.02, 0.03, 0.04, 0.05)  # bits; Figure 2
-EXP3_PAPER_CDF_A: tuple[float, ...] = (0.48, 0.74, 0.88, 0.94, 0.98)  # read from Figure 2
+EXP3_PAPER_CDF_A: tuple[float, ...] = (0.497, 0.741, 0.855, 0.927, 0.967)  # simulated curve digitised from Figure 2
 EXP3_CDF_POINTS_B: tuple[float, ...] = (0.0005, 0.001, 0.0015, 0.002)  # bits; Figure 3
-EXP3_PAPER_CDF_B: tuple[float, ...] = (0.40, 0.78, 0.92, 0.98)  # read from Figure 3
+EXP3_PAPER_CDF_B: tuple[float, ...] = (0.398, 0.751, 0.912, 0.980)  # simulated curve digitised from Figure 3
+EXP3_PAPER_CDF_PRECISION: float = 0.004  # one pixel of the Figure 2 and 3 ordinate
 EXP3_KS_L: int = 1  # Figure 4
 EXP3_KS_N_VALUES: tuple[int, ...] = (10, 20, 40, 50, 60, 80, 100, 150, 200, 300, 400, 600, 800, 1000)  # returns; Figure 4 (grid not specified in the text)
 # (n, KS statistic) of every point plotted in Figure 4
