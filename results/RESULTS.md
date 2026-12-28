@@ -227,10 +227,12 @@ Files: `exp5_rejections.csv`, `exp5_comparison.csv`, `exp5_information_summary.c
 **Material gaps**
 
 - *Figure 4 at small n.* At n = 20, 40, 60 and 80 the median of 200 studies differs from the plotted points by
-  16% to 25%. The simulation agrees with the exact distribution obtained by enumeration at n = 10 and 20, so
-  sampling error of the simulation is not the source at n = 20. Counting n prefix-suffix pairs (n + L returns,
-  `ks_median_with_n_pairs` in `exp3_ks.csv`) brings n = 20 within 7% but moves n = 40 and 60 further away. The
-  paper does not describe its procedure in enough detail; cause not identified.
+  16% to 25%. The simulation agrees with the exact distribution obtained by enumeration at n = 10 and 20, so the
+  simulated estimator is correct there. Each of these points lies inside the 5%-95% range of repeated studies:
+  near its lower end at n = 20 (0.099 in 0.095-0.137) and near its upper end at n = 40 and 60 (0.085 in
+  0.055-0.086, 0.070 in 0.041-0.074). The paper plots a single study, so sampling variation may account for the
+  gap. Counting n prefix-suffix pairs (n + L returns, `ks_median_with_n_pairs` in `exp3_ks.csv`) brings n = 20
+  within 7% but moves n = 40 and 60 further away. The cause is not identified.
 - *Figure 4, critical lines.* The exact KS critical values for 1,000 draws lie 13% to 26% above the plotted
   lines. The paper does not say how the lines were computed; cause not identified.
 - *Figure 4, large n, single study.* Single studies scatter widely (5%-95% range in `exp3_ks.csv`). From
@@ -245,5 +247,10 @@ Files: `exp5_rejections.csv`, `exp5_comparison.csv`, `exp5_information_summary.c
 
 ## Not reproduced
 
-Nothing to report: every figure (1-6), Theorem 1, Proposition 2 and the empirical statistics of Section 4 are
-computed. Individual values that differ from the paper are listed above.
+No figure or statistic is missing: Figures 1-6, Theorem 1, Proposition 2 and the statistics of Section 4 are all
+computed. Three results are computed but do not hold as stated, as detailed above:
+
+- the BTC/USD rejection share of 4.2% at 95% confidence (1.9% here; the paper does not name its price series);
+- a lower q giving a lower bound of Theorem 2 for every n (equation (10) reverses the order at very large n);
+- acceptance of the gamma law from about n = 100 in a single study of 1,000 trajectories (from n = 300 here; the
+  median of 200 studies gives 100).
