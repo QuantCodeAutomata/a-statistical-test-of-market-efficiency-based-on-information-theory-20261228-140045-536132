@@ -1,0 +1,84 @@
+{
+  "window_returns": 100,
+  "L": 1,
+  "critical_information": {
+    "0.05": 0.043219280948873624,
+    "0.01": 0.06643856189774723,
+    "0.001": 0.09965784284662087
+  },
+  "data": {
+    "CAC 40": {
+      "source": "Yahoo Finance",
+      "data_source": "yahoo",
+      "warnings": [],
+      "symbol": "^FCHI",
+      "bars": 258,
+      "first_date": "2021-01-04",
+      "last_date": "2021-12-31",
+      "estimation_dates": 158,
+      "first_estimation_date": "2021-05-26",
+      "last_estimation_date": "2021-12-31"
+    },
+    "Russell 2000": {
+      "source": "Yahoo Finance",
+      "data_source": "yahoo",
+      "warnings": [],
+      "symbol": "^RUT",
+      "bars": 252,
+      "first_date": "2021-01-04",
+      "last_date": "2021-12-31",
+      "estimation_dates": 152,
+      "first_estimation_date": "2021-05-27",
+      "last_estimation_date": "2021-12-31"
+    },
+    "Perficient": {
+      "source": "QuantX Dataloader",
+      "data_source": "massive",
+      "warnings": [],
+      "symbol": "PRFT",
+      "bars": 252,
+      "first_date": "2021-01-04",
+      "last_date": "2021-12-31",
+      "estimation_dates": 152,
+      "first_estimation_date": "2021-05-27",
+      "last_estimation_date": "2021-12-31"
+    },
+    "BTC/USD": {
+      "source": "QuantX Dataloader",
+      "data_source": "massive",
+      "warnings": [
+        "Loaded as a single symbol: identity tracking, local split/dividend adjustment and the Yahoo backstop apply only to Massive stocks."
+      ],
+      "symbol": "X:BTCUSD",
+      "bars": 365,
+      "first_date": "2021-01-01",
+      "last_date": "2021-12-31",
+      "estimation_dates": 265,
+      "first_estimation_date": "2021-04-11",
+      "last_estimation_date": "2021-12-31"
+    },
+    "IWM (Russell 2000 ETF)": {
+      "source": "QuantX Dataloader",
+      "data_source": "massive",
+      "warnings": [],
+      "symbol": "IWM",
+      "bars": 252,
+      "first_date": "2021-01-04",
+      "last_date": "2021-12-31",
+      "estimation_dates": 152,
+      "first_estimation_date": "2021-05-27",
+      "last_estimation_date": "2021-12-31"
+    }
+  },
+  "cutoff_hour_rejected_pct_at_95": {
+    "asset": "BTC/USD",
+    "min": 0.0,
+    "median": 1.509433962264151,
+    "max": 37.35849056603773
+  },
+  "figure6_reading_verdicts": {
+    "partially reproduced": 13,
+    "reproduced": 6,
+    "not reproduced": 5
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "seed": 20220825,
+  "monte_carlo_replications": 100000,
+  "bias_loglog_slope": -1.0050425857957215,
+  "max_abs_z_score": 1.785486012974872,
+  "min_information": 0.0,
+  "equivalence_violations": 0
+}

@@ -1,0 +1,18 @@
+quantity,paper,replication,verdict
+"Figure 5: critical information, p-value 5.0%, n = 200",0.020,0.0216,reproduced
+"Figure 5: critical information, p-value 5.0%, n = 400",0.010,0.0108,reproduced
+"Figure 5: critical information, p-value 5.0%, n = 600",0.007,0.0072,reproduced
+"Figure 5: critical information, p-value 5.0%, n = 800",0.005,0.0054,reproduced
+"Figure 5: critical information, p-value 5.0%, n = 1000",0.006,0.0043,partially reproduced
+"Figure 5: critical information, p-value 1.0%, n = 200",0.034,0.0332,reproduced
+"Figure 5: critical information, p-value 1.0%, n = 400",0.016,0.0166,reproduced
+"Figure 5: critical information, p-value 1.0%, n = 600",0.011,0.0111,reproduced
+"Figure 5: critical information, p-value 1.0%, n = 800",0.009,0.0083,reproduced
+"Figure 5: critical information, p-value 1.0%, n = 1000",0.008,0.0066,partially reproduced
+"Figure 5: critical information, p-value 0.1%, n = 200",0.052,0.0498,reproduced
+"Figure 5: critical information, p-value 0.1%, n = 400",0.025,0.0249,reproduced
+"Figure 5: critical information, p-value 0.1%, n = 600",0.016,0.0166,reproduced
+"Figure 5: critical information, p-value 0.1%, n = 800",0.012,0.0125,reproduced
+"Figure 5: critical information, p-value 0.1%, n = 1000",0.010,0.0100,reproduced
+Critical information falls like 1/n,decreasing in n,n times threshold is constant,reproduced
+A smaller p-value requires more information,0.1% above 1% above 5%,yes,reproduced

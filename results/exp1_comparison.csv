@@ -1,0 +1,7 @@
+quantity,paper,replication,verdict
+Theorem 1: smallest I_hat over all series,>= 0,0,reproduced
+Theorem 1: series where (I_hat = 0) differs from (all pi_hat = 1/2),0,0,reproduced
+Proposition 2: largest |Monte Carlo - exact| in standard errors,0 up to sampling error,1.79,reproduced
+Section 3.1: smallest bias under the EMH (bits),> 0,0.000722,reproduced
+Bias decay: log-log slope of the exact mean on n,-1 (asymptotically),-1.005,reproduced
+Exact mean / asymptotic mean at n = 2000,1 (asymptotically),1.0005,reproduced

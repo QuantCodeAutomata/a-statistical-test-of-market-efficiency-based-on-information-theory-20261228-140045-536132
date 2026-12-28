@@ -1,0 +1,10 @@
+{
+  "seed": 20220825,
+  "size_replications": 100000,
+  "power_replications": 20000,
+  "power_increases_with_dependence": true,
+  "verdict_counts": {
+    "reproduced": 13,
+    "partially reproduced": 2
+  }
+}

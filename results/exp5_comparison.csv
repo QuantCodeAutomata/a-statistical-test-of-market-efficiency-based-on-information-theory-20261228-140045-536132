@@ -1,0 +1,15 @@
+quantity,paper,replication,verdict
+CAC 40: dates rejecting the EMH at 95.0% (%),60.8,60.1,reproduced
+CAC 40: dates rejecting the EMH at 99.0% (%),31.0,32.3,reproduced
+CAC 40: dates rejecting the EMH at 99.9% (%),4.4,4.4,reproduced
+Russell 2000: dates rejecting the EMH at 95.0% (%),0.0,0.0,reproduced
+Russell 2000: dates rejecting the EMH at 99.0% (%),0.0,0.0,reproduced
+Russell 2000: dates rejecting the EMH at 99.9% (%),0.0,0.0,reproduced
+Perficient: dates rejecting the EMH at 95.0% (%),57.0,55.9,reproduced
+Perficient: dates rejecting the EMH at 99.0% (%),15.2,14.5,reproduced
+BTC/USD: dates rejecting the EMH at 95.0% (%),4.2,1.9,not reproduced
+Lower information for Russell 2000 and BTC/USD than for CAC 40 and Perficient,yes,"largest low-group mean 0.0142, smallest high-group mean 0.0473",reproduced
+June: CAC 40 information above Perficient,yes,0.0826 vs 0.0437,reproduced
+Late October: Perficient information above CAC 40,yes,0.0661 vs 0.0417,reproduced
+First BTC/USD estimation date,2021-04-11,2021-04-11,reproduced
+First month of the CAC 40 series,2021-05,2021-05,reproduced

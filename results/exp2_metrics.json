@@ -1,0 +1,14 @@
+{
+  "bound_exponents": {
+    "2": -1.7499999999999996,
+    "3": -1.8333333333333321,
+    "4": -1.875,
+    "5": -1.8999999999999995
+  },
+  "exact_remainder_loglog_slope": -2.003628674616767,
+  "exact_remainder_below_q2_bound_on_grid": true,
+  "verdict_counts": {
+    "reproduced": 19,
+    "not reproduced": 1
+  }
+}

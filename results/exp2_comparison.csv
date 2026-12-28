@@ -1,0 +1,5 @@
+quantity,paper,replication,verdict
+"q = 2 has the smallest bound on n_j in [50, 1000]",yes,yes,reproduced
+Lower q gives a lower bound for every n_j,regardless of n_j,ordering reverses above n_j = 1.57e+11,not reproduced
+Order of the q = 2 bound in n_j,-1.75,-1.7500,reproduced
+Bound decays faster than the n_j^-1 leading term,yes,yes,reproduced

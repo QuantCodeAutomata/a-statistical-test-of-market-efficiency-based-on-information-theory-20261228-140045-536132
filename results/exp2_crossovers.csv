@@ -1,0 +1,4 @@
+q_low,q_high,n_j_above_which_q_high_bound_is_smaller
+2,3,1.57429e+11
+2,4,4.44541e+12
+2,5,6.40855e+13

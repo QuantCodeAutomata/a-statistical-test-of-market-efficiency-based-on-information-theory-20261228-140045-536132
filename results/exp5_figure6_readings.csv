@@ -1,0 +1,25 @@
+asset,figure_date,information,paper_figure6,verdict
+CAC 40,2021-05-26,0.0603619,0.055,reproduced
+CAC 40,2021-06-26,0.0927764,0.068,partially reproduced
+CAC 40,2021-07-26,0.0733579,0.065,partially reproduced
+CAC 40,2021-09-25,0.0365656,0.039,reproduced
+CAC 40,2021-11-25,0.0174507,0.018,reproduced
+Russell 2000,2021-05-27,0.0146077,0.012,partially reproduced
+Russell 2000,2021-06-27,0.0224888,0.018,partially reproduced
+Russell 2000,2021-07-27,0.0168012,0.004,not reproduced
+Russell 2000,2021-09-26,0.00367327,0.002,not reproduced
+Russell 2000,2021-11-26,0.00605812,0.008,partially reproduced
+Perficient,2021-05-27,0.0743129,0.074,reproduced
+Perficient,2021-06-27,0.0380555,0.04,reproduced
+Perficient,2021-07-27,0.0543511,0.054,reproduced
+Perficient,2021-09-25,0.0719333,0.052,partially reproduced
+Perficient,2021-09-26,0.0719333,0.058,partially reproduced
+Perficient,2021-11-26,0.0267681,0.022,partially reproduced
+BTC/USD,2021-04-11,0.0212537,0.014,not reproduced
+BTC/USD,2021-05-11,0.017205,0.022,partially reproduced
+BTC/USD,2021-06-11,0.016678,0.03,partially reproduced
+BTC/USD,2021-07-11,0.0326258,0.048,partially reproduced
+BTC/USD,2021-08-11,0.0125702,0.01,partially reproduced
+BTC/USD,2021-10-11,0.00585612,0.012,not reproduced
+BTC/USD,2021-11-11,0.00444368,0.012,not reproduced
+BTC/USD,2021-12-11,0.0125702,0.011,partially reproduced

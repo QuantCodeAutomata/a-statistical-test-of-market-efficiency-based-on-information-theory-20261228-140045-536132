@@ -1,0 +1,16 @@
+p_value,n,critical_information,paper_figure5,verdict
+0.05,200,0.0216096,0.02,reproduced
+0.05,400,0.0108048,0.01,reproduced
+0.05,600,0.00720321,0.007,reproduced
+0.05,800,0.00540241,0.005,reproduced
+0.05,1000,0.00432193,0.006,partially reproduced
+0.01,200,0.0332193,0.034,reproduced
+0.01,400,0.0166096,0.016,reproduced
+0.01,600,0.0110731,0.011,reproduced
+0.01,800,0.00830482,0.009,reproduced
+0.01,1000,0.00664386,0.008,partially reproduced
+0.001,200,0.0498289,0.052,reproduced
+0.001,400,0.0249145,0.025,reproduced
+0.001,600,0.0166096,0.016,reproduced
+0.001,800,0.0124572,0.012,reproduced
+0.001,1000,0.00996578,0.01,reproduced

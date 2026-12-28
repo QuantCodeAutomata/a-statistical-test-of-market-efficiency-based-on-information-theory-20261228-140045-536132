@@ -1,0 +1,16 @@
+{
+  "seed": 20220825,
+  "ks_replications": 200,
+  "ks_critical_values": {
+    "0.05": 0.042776500461244996,
+    "0.01": 0.05129418752666127,
+    "0.001": 0.06146222477170905
+  },
+  "first_valid_n": {
+    "first_study_below_5pct": 300,
+    "first_study_below_1pct": 60,
+    "median_below_5pct": 100,
+    "median_below_1pct": 80
+  },
+  "first_valid_n_with_n_pairs_median_below_5pct": 80
+}

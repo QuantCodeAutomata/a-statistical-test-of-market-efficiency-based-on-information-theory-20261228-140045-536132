@@ -1,0 +1,16 @@
+asset,confidence,dates,rejected_dates,rejected_pct,paper_pct,verdict
+CAC 40,0.95,158,95,60.1266,60.8,reproduced
+CAC 40,0.99,158,51,32.2785,31,reproduced
+CAC 40,0.999,158,7,4.43038,4.4,reproduced
+Russell 2000,0.95,152,0,0,0,reproduced
+Russell 2000,0.99,152,0,0,0,reproduced
+Russell 2000,0.999,152,0,0,0,reproduced
+Perficient,0.95,152,85,55.9211,57,reproduced
+Perficient,0.99,152,22,14.4737,15.2,reproduced
+Perficient,0.999,152,0,0,,
+BTC/USD,0.95,265,5,1.88679,4.2,not reproduced
+BTC/USD,0.99,265,0,0,,
+BTC/USD,0.999,265,0,0,,
+IWM (Russell 2000 ETF),0.95,152,0,0,,
+IWM (Russell 2000 ETF),0.99,152,0,0,,
+IWM (Russell 2000 ETF),0.999,152,0,0,,
